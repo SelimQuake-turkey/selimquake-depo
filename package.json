@@ -1,0 +1,40 @@
+{
+  "name": "selim-quake",
+  "version": "1.0.0",
+  "description": "SELİM QUAKE desktop earthquake monitor",
+  "main": "main.cjs",
+  "author": "SelimQuake-turkey",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "tr.selimquake.desktop",
+    "productName": "SELİM QUAKE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "SELIM-QUAKE-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
