@@ -1,27 +1,54 @@
-name: Build Windows installer
+name: Build and publish SELIM QUAKE releases
 on:
   push:
     branches: [main]
-    tags: ['v*']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   build:
+    name: Build ${{ matrix.channel }}
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: Test (beta)
+            version: 1.1.0-beta.1
+            tag: v1.1.0-beta.1
+            prerelease: true
+            release_title: SELİM QUAKE 1.1.0 Beta 1
+            release_body: "Test sürümü. Hata ve geri bildirim için GitHub Issues bölümünü kullanın. Windows 10/11 x64."
+          - channel: Stable
+            version: 1.1.0
+            tag: v1.1.0
+            prerelease: false
+            release_title: SELİM QUAKE 1.1.0
+            release_body: "SELİM QUAKE 1.1.0 Windows sürümü. Windows 10/11 x64."
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install
-      - run: npm run dist:win
-      - uses: actions/upload-artifact@v4
+      - name: Set release version
+        run: npm version "${{ matrix.version }}" --no-git-tag-version
+      - name: Build Windows installer
+        run: npm run dist:win -- --publish never
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
         with:
-          name: selim-quake-windows-installer
+          name: selim-quake-${{ matrix.version }}-windows-x64
           path: dist/*.exe
           if-no-files-found: error
-      - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ matrix.tag }}
+          name: ${{ matrix.release_title }}
+          body: ${{ matrix.release_body }}
+          prerelease: ${{ matrix.prerelease }}
+          target_commitish: main
           files: dist/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
