@@ -1,22 +1,23 @@
-# SELİM QUAKE
+# SELİM QUAKE 1.2.0
 
 Windows 10/11 için masaüstü deprem takip uygulaması.
 
-## Özellikler
-- Dünya ve Türkiye deprem haritası (OpenStreetMap / Leaflet)
-- USGS kataloğundan son 30 günün kayıtları
-- Deprem büyüklüğü, derinliği, konumu ve zamanı
-- Türkçe sesli anons (uygulama içinde Sesi Aç seçeneği)
-- Dakikada bir otomatik yenileme
+## 1.2.0 yenilikleri
+- Üst çubukta konum ve koordinat gösterimi
+- İlk açılış konumu Bolu, Türkiye (40.735°N, 31.606°E)
+- İsteğe bağlı konum bulma (izin verilirse)
+- Dil seçenekleri: yalnızca TR ve EN
+- Uygulama paketine dahil dört WAV ses efekti
+- Türkçe/İngilizce sesli deprem anonsu
+- Dünya ve Türkiye deprem haritası, son 30 gün, dakikalık yenileme
 
-## Windows uygulaması
-GitHub Actions, `v*` etiketi oluşturulduğunda Windows kurulum dosyasını üretir. Releases bölümünden `SELIM-QUAKE-Setup-1.0.0.exe` indirilebilir.
-
-## Yerel geliştirme
+## Geliştirme
 ```bash
 npm install
 npm start
 npm run dist:win
 ```
 
-Veri kaynağı: USGS Earthquake Hazards Program. Harita: OpenStreetMap. Bu uygulama resmî acil durum veya tsunami uyarı sistemi değildir.
+Ses efektleri `assets/sounds/` klasöründedir ve Windows kurulumuna dahil edilir.
+Veri kaynağı: USGS Earthquake Hazards Program. Harita: OpenStreetMap.
+Tsunami alanı yalnızca USGS kataloğundaki işareti gösterir; resmî tsunami/acil durum uyarısı değildir.
