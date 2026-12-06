@@ -1,6 +1,6 @@
 {
   "name": "selim-quake",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "SELİM QUAKE desktop earthquake monitor",
   "main": "main.cjs",
   "author": "SelimQuake-turkey",
@@ -22,7 +22,8 @@
     "files": [
       "index.html",
       "main.cjs",
-      "package.json"
+      "package.json",
+      "assets/sounds/**/*"
     ],
     "win": {
       "target": [
@@ -35,6 +36,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    }
+    },
+    "asar": true
   }
 }
