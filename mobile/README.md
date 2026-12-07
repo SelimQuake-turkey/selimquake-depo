@@ -12,3 +12,5 @@ Android companion app for SELİM QUAKE.
 **Important:** Earthquakes cannot be reliably predicted. Notifications report earthquakes after they are published by USGS; they are not an early-warning or life-safety system. Always follow official local authorities.
 
 APK builds are produced by the GitHub Actions workflow.
+
+- Mobil görünüm dikey (portrait) olarak ayarlandı; kontrol düğmeleri küçültülerek ekranın alt bölümüne taşındı.
