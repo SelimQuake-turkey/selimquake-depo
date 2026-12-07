@@ -5,15 +5,17 @@ Windows 10/11 için harita merkezli masaüstü deprem takip uygulaması.\n\n**Se
 ## 1.2.0 özellikleri
 - Harita ana ekrandır; Dünya ve Türkiye görünümleri bulunur.
 - Depremler büyüklüklerine göre renkli işaretlerle gösterilir.
-- Deprem seçilince yaklaşık S (ikincil) ve R (Rayleigh yüzey) dalga halkaları görüntülenir.
+- Deprem seçilince yaklaşık P (birincil) ve S (ikincil) dalga halkaları görüntülenir.
 - Konum izni verilirse gerçek konum haritada mavi işaretle ve koordinatlarla gösterilir.
 - Konum izni verilmezse Bolu varsayılan başlangıç noktası olarak kalır.
 - Arayüz, deprem ayrıntıları ve sesli anonslar TR/EN diline göre değişir.
-- Yeni deprem ses efektleri kurulum paketine dahildir.
+- Yeni deprem ve tsunami alarmı ses efektleri `assets/sounds/` klasöründedir.
+- Ayarlardan koyu/açık tema, Türkçe/İngilizce ve ses efektleri seçilebilir; tercihler cihazda saklanır.
+- Instagram: https://www.instagram.com/selimquake_eartquake/
 - Deprem verileri USGS'den alınır ve dakikada bir yenilenir.
 
 ## Önemli açıklamalar
-- S ve R halkaları, ortalama hızlarla çizilen yaklaşık görsel anlatımlardır. Yer altındaki gerçek dalga yayılımını ölçmez ve erken uyarı sistemi değildir.
+- P ve S halkaları, ortalama hızlarla çizilen yaklaşık görsel anlatımlardır. Yer altındaki gerçek dalga yayılımını ölçmez ve erken uyarı sistemi değildir.
 - Konumun gösterilmesi için Windows/uygulama konum iznine izin verilmelidir.
 - Tsunami veya acil durum uyarısı için bu uygulamaya güvenilmemelidir. Resmî kurumların duyurularını takip edin.
 
