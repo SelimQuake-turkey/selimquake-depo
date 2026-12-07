@@ -1,9 +1,9 @@
-# SELİM QUAKE 1.3.0
+# SELİM QUAKE 1.2.0
 
 Windows 10/11 için harita merkezli masaüstü deprem takip uygulaması.
 
-## 1.3.0 yenilikleri
-- Harita artık uygulamanın ana ekranı; Dünya ve Türkiye görünümleri.
+## 1.2.0 özellikleri
+- Harita ana ekrandır; Dünya ve Türkiye görünümleri bulunur.
 - Depremler büyüklüklerine göre renkli işaretlerle gösterilir.
 - Deprem seçilince yaklaşık S (ikincil) ve R (Rayleigh yüzey) dalga halkaları görüntülenir.
 - Konum izni verilirse gerçek konum haritada mavi işaretle ve koordinatlarla gösterilir.
