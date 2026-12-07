@@ -31,6 +31,7 @@ jobs:
           body: "SELİM QUAKE 1.2.0. Harita merkezli arayüz, konum işareti ve yaklaşık S/R dalga halkaları. Windows 10/11 x64. Dil: TR/EN."
           prerelease: false
           target_commitish: main
-          overwrite_files: true\n          files: dist/*.exe
+          overwrite_files: true
+          files: dist/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
