@@ -1,5 +1,8 @@
-const { app, BrowserWindow, shell, session } = require('electron');
+const { app, BrowserWindow, shell, session, dialog } = require('electron');
 const path = require('node:path');
+
+let locationPermission = false;
+let locationPromptShown = false;
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -25,12 +28,39 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  // Explicitly allow the app's own geolocation prompt so the location button works.
-  session.defaultSession.setPermissionRequestHandler((_webContents, permission, callback) => {
-    callback(permission === 'geolocation');
-  });
   session.defaultSession.setPermissionCheckHandler((_webContents, permission) => {
-    return permission === 'geolocation';
+    return permission === 'geolocation' && locationPermission;
+  });
+
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+    if (permission !== 'geolocation') {
+      callback(false);
+      return;
+    }
+    if (locationPermission) {
+      callback(true);
+      return;
+    }
+    if (locationPromptShown) {
+      callback(false);
+      return;
+    }
+
+    locationPromptShown = true;
+    const win = BrowserWindow.fromWebContents(webContents);
+    dialog.showMessageBox(win, {
+      type: 'question',
+      title: 'SELİM QUAKE · Konum izni',
+      message: 'Haritada bulunduğun yeri göstermek için konum izni verilsin mi?',
+      detail: 'Konumun yalnızca uygulama içinde mavi işaret olarak gösterilir.',
+      buttons: ['İzin ver', 'Şimdi değil'],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true
+    }).then(result => {
+      locationPermission = result.response === 0;
+      callback(locationPermission);
+    }).catch(() => callback(false));
   });
 
   createWindow();
