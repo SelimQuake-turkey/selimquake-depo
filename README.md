@@ -1,15 +1,21 @@
-# SELİM QUAKE 1.2.0
+# SELİM QUAKE 1.3.0
 
-Windows 10/11 için masaüstü deprem takip uygulaması.
+Windows 10/11 için harita merkezli masaüstü deprem takip uygulaması.
 
-## 1.2.0 yenilikleri
-- Üst çubukta konum ve koordinat gösterimi
-- İlk açılış konumu Bolu, Türkiye (40.735°N, 31.606°E)
-- İsteğe bağlı konum bulma (izin verilirse)
-- Dil seçenekleri: yalnızca TR ve EN
-- Uygulama paketine dahil dört WAV ses efekti
-- Türkçe/İngilizce sesli deprem anonsu
-- Dünya ve Türkiye deprem haritası, son 30 gün, dakikalık yenileme
+## 1.3.0 yenilikleri
+- Harita artık uygulamanın ana ekranı; Dünya ve Türkiye görünümleri.
+- Depremler büyüklüklerine göre renkli işaretlerle gösterilir.
+- Deprem seçilince yaklaşık S (ikincil) ve R (Rayleigh yüzey) dalga halkaları görüntülenir.
+- Konum izni verilirse gerçek konum haritada mavi işaretle ve koordinatlarla gösterilir.
+- Konum izni verilmezse Bolu varsayılan başlangıç noktası olarak kalır.
+- Arayüz, deprem ayrıntıları ve sesli anonslar TR/EN diline göre değişir.
+- Yeni deprem ses efektleri kurulum paketine dahildir.
+- Deprem verileri USGS'den alınır ve dakikada bir yenilenir.
+
+## Önemli açıklamalar
+- S ve R halkaları, ortalama hızlarla çizilen yaklaşık görsel anlatımlardır. Yer altındaki gerçek dalga yayılımını ölçmez ve erken uyarı sistemi değildir.
+- Konumun gösterilmesi için Windows/uygulama konum iznine izin verilmelidir.
+- Tsunami veya acil durum uyarısı için bu uygulamaya güvenilmemelidir. Resmî kurumların duyurularını takip edin.
 
 ## Geliştirme
 ```bash
@@ -18,6 +24,4 @@ npm start
 npm run dist:win
 ```
 
-Ses efektleri `assets/sounds/` klasöründedir ve Windows kurulumuna dahil edilir.
-Veri kaynağı: USGS Earthquake Hazards Program. Harita: OpenStreetMap.
-Tsunami alanı yalnızca USGS kataloğundaki işareti gösterir; resmî tsunami/acil durum uyarısı değildir.
+Veri: USGS Earthquake Hazards Program. Harita: OpenStreetMap. Ses dosyaları: `assets/sounds/`.
