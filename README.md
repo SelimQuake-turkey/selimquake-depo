@@ -1,6 +1,6 @@
 # SELİM QUAKE 1.2.0
 
-Windows 10/11 için harita merkezli masaüstü deprem takip uygulaması.
+Windows 10/11 için harita merkezli masaüstü deprem takip uygulaması.\n\n**Selim tarafından AI yardımıyla yapılmıştır.**
 
 ## 1.2.0 özellikleri
 - Harita ana ekrandır; Dünya ve Türkiye görünümleri bulunur.
