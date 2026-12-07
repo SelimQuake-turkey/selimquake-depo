@@ -59,8 +59,9 @@ app.whenReady().then(() => {
       noLink: true
     }).then(result => {
       locationPermission = result.response === 0;
+      locationPromptShown = false;
       callback(locationPermission);
-    }).catch(() => callback(false));
+    }).catch(() => { locationPromptShown = false; callback(false); });
   });
 
   createWindow();
