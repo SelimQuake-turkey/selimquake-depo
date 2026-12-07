@@ -28,7 +28,7 @@ jobs:
         with:
           tag_name: v1.2.0
           name: SELİM QUAKE 1.2.0
-          body: "SELİM QUAKE 1.2.0. Harita merkezli arayüz, konum işareti ve yaklaşık S/R dalga halkaları. Windows 10/11 x64. Dil: TR/EN."
+          body: "SELİM QUAKE 1.2.0. Harita merkezli arayüz, konum işareti ve yaklaşık P/S dalga halkaları. Windows 10/11 x64. Dil: TR/EN."
           prerelease: false
           target_commitish: main
           overwrite_files: true
