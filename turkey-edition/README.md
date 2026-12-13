@@ -1,23 +1,28 @@
 # SELİMQUAKE TÜRKİYE
 
-Türkiye'ye özel, SELİM QUAKE ana uygulamasından ayrı geliştirilen sürüm.
+Türkiye'ye özel, ana SELİM QUAKE uygulamasından ayrı geliştirilen bağımsız web prototipi.
+
+## Açma
+GitHub Pages henüz bu klasör için yapılandırılmadı. İlk prototipi görmek için `turkey-edition/index.html` dosyasını bir web sunucusunda açın. Harita döşemeleri ve deprem verileri için internet bağlantısı gerekir.
 
 ## Ürün kimliği
-- Uygulama adı: **SELİMQUAKE TÜRKİYE**
-- Paket/klasör adı: `selimquake-turkiye`
-- Ana SELİM QUAKE uygulamasıyla karışmaması için ayrı klasör ve ayrı uygulama adı kullanılır.
+- Görünen uygulama adı: **SELİMQUAKE TÜRKİYE**
+- Kaynak klasörü: `turkey-edition/`
+- Ana uygulamanın `main` dalı değiştirilmedi; çalışmalar `turkey-edition` dalında tutulur.
 
-## Kapsam
-- Yalnızca Türkiye'nin tamamı: 81 il ve ülke sınırları içindeki deprem olayları.
-- Dünya geneli görünümü, dünya deprem listesi ve dünya seçeneği bulunmaz.
-- Ana SELİM QUAKE'teki temel özellikler Türkiye kapsamına uyarlanır: canlı deprem listesi, büyüklük renkleri, sesler, ayarlar, Türkçe/İngilizce ve harita.
+## Bu ilk prototipte
+- Türkiye haritası başlangıç görünümü ve Türkiye sınırlarına göre filtrelenen deprem listesi.
+- Son 30 günlük USGS deprem verisi; otomatik 60 saniyelik yenileme.
+- Deprem merkezinde beyaz **X** işareti.
+- **P dalgası:** lacivert, yaklaşık 6 km/s hızla büyüyen halka.
+- **S dalgası:** kırmızı, yaklaşık 3.5 km/s hızla büyüyen halka.
+- Deprem seçilince dalga halkaları, depremin oluşma zamanından itibaren geçen süreye göre konumlanır.
 
-## Deprem dalgaları
-- Deprem merkezi haritada **X** işaretiyle gösterilir.
-- **P dalgası:** merkezden dışarı doğru büyüyen lacivert halka.
-- **S dalgası:** merkezden dışarı doğru büyüyen kırmızı halka.
-- Dalgalar deprem başlangıç zamanına göre animasyonla büyür.
-- Etkilenen/ulaşılan alanlar görsel olarak belirtilir; bunlar yaklaşık simülasyondur, kesin hasar veya resmî uyarı değildir.
+## Önemli sınırlamalar
+- USGS verisi tek veri kaynağıdır; AFAD/Kandilli verilerinin tamamını veya her küçük depremi kapsadığı garanti edilmez.
+- Türkiye alanı bu prototipte yaklaşık bir sınır poligonu ile filtrelenir; resmî idari sınır verisi değildir.
+- Dalga halkaları fiziksel olarak basitleştirilmiş görsel simülasyondur. Etkilenen alan/hasar tahmini veya resmî erken uyarı değildir.
+- Resmî uyarılarda AFAD ve yetkili kurumların duyuruları esas alınmalıdır.
 
-## Geliştirme notu
-Bu klasör, ana uygulamadan ayrı Türkiye sürümünün başlangıç alanıdır. Veri kaynakları ve dalga animasyonları doğrulanarak geliştirilecektir.
+## Sonraki geliştirme adımları
+Resmî Türkiye sınır geometrisi, AFAD/Kandilli veri seçenekleri, ayarlar ve sesli bildirimler, ardından Windows/Android paketleri.
