@@ -13,6 +13,7 @@ GitHub Pages henüz bu klasör için yapılandırılmadı. İlk prototipi görme
 ## Bu ilk prototipte
 - Türkiye haritası başlangıç görünümü ve Türkiye sınırlarına göre filtrelenen deprem listesi.
 - Son 30 günlük USGS deprem verisi; otomatik 60 saniyelik yenileme.
+- Deprem listesi ve harita için M 2, M 3, M 4 ve M 5 alt sınır filtreleri.
 - Deprem merkezinde beyaz **X** işareti.
 - **P dalgası:** lacivert, yaklaşık 6 km/s hızla büyüyen halka.
 - **S dalgası:** kırmızı, yaklaşık 3.5 km/s hızla büyüyen halka.
@@ -26,4 +27,4 @@ GitHub Pages henüz bu klasör için yapılandırılmadı. İlk prototipi görme
 - Resmî uyarılarda AFAD ve yetkili kurumların duyuruları esas alınmalıdır.
 
 ## Sonraki geliştirme adımları
-Resmî Türkiye sınır geometrisi, AFAD/Kandilli veri seçenekleri, resmî sınır geometrisi, AFAD/Kandilli veri seçenekleri, daha kapsamlı ayarlar ve bildirimler, ardından Windows/Android paketleri.
+Resmî Türkiye sınır geometrisi, AFAD/Kandilli veri seçeneklerinin araştırılması, daha kapsamlı ayarlar ve bildirimler, ardından Windows/Android paketleri.
