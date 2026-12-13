@@ -1,0 +1,33 @@
+name: Publish SELİMQUAKE TÜRKİYE
+on:
+  push:
+    branches: [turkey-edition]
+    paths:
+      - 'turkey-edition/**'
+      - '.github/workflows/deploy-turkey-edition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages-turkey-edition
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Turkey Edition
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: turkey-edition
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
