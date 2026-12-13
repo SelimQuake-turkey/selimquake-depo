@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111e">
+<meta name="description" content="Türkiye genelindeki depremleri haritada takip et.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <title>SELİMQUAKE TÜRKİYE</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -50,4 +53,5 @@ if(!visibleQuakes.length)list.innerHTML='<div class="empty">Bu filtreye uygun de
 async function load(){document.getElementById('status').textContent='Deprem verileri alınıyor…';try{const url='https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime='+new Date(Date.now()-30*86400000).toISOString()+'&minlatitude=35.5&maxlatitude=42.5&minlongitude=25&maxlongitude=45&orderby=time';const res=await fetch(url);if(!res.ok)throw Error('Veri servisi yanıt vermedi');const data=await res.json();const nextQuakes=data.features.map(f=>({id:f.id,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],depth:f.geometry.coordinates[2],mag:f.properties.mag||0,time:f.properties.time,place:f.properties.place||'Konum bilgisi yok'})).filter(q=>inside(q.lat,q.lon)).sort((a,b)=>b.time-a.time);const newQuakes=knownIds===null?[]:nextQuakes.filter(q=>!knownIds.has(q.id));quakes=nextQuakes;knownIds=new Set(quakes.map(q=>q.id));render();if(newQuakes.length){document.getElementById('status').textContent='Yeni deprem verisi · '+newQuakes.length+' yeni kayıt';playNewQuakeSound();}document.getElementById('updated').textContent=fmt(Date.now());if(!newQuakes.length)document.getElementById('status').textContent='USGS veri akışı · '+quakes.length+' kayıt';}catch(e){document.getElementById('status').textContent='Veri alınamadı · Yeniden deneyin';document.getElementById('list').innerHTML='<div class="empty">Deprem verisi şu anda alınamadı. İnternet bağlantısını kontrol edip Yenile’ye bas.</div>';}}
 document.getElementById('magFilter').onchange=e=>{minMagnitude=Number(e.target.value)||0;render();if(selected&&selected.mag<minMagnitude){selected=null;clearWaves();}};document.getElementById('refresh').onclick=load;document.getElementById('clear').onclick=clearWaves;document.getElementById('sound').onclick=()=>{soundOn=!soundOn;document.getElementById('sound').textContent=soundOn?'🔊 Yeni deprem sesi açık':'🔇 Yeni deprem sesi kapalı';if(soundOn){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx){audioContext=audioContext||new Ctx();audioContext.resume();}}};
 load();setInterval(load,60000);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Çevrimdışı destek kaydedilemedi:',err)));}
 </script></body></html>
