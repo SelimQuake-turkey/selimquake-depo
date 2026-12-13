@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111e">
+<title>SELİMQUAKE TÜRKİYE</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:dark;--bg:#07111e;--panel:#0b1b2c;--line:#29415b;--text:#edf5ff;--muted:#9db3ca;--p:#263b91;--s:#ef3434}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px system-ui,Segoe UI,sans-serif}#map{position:fixed;inset:0;background:#0b1725}.leaflet-container{background:#0b1725}
+header{position:fixed;z-index:500;top:12px;left:12px;right:12px;display:flex;align-items:center;gap:10px;pointer-events:none}header>*{pointer-events:auto}.brand,.chip,.panel,.legend{background:#071827ed;border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 28px #0007;backdrop-filter:blur(12px)}.brand{padding:9px 14px}.brand b{font-size:16px;letter-spacing:.6px}.brand small{display:block;color:#a9c0d7;font-size:10px;letter-spacing:1.5px}.chip{padding:10px 12px;color:#b9cee2;font-size:12px}.spacer{flex:1}.btn{border:1px solid #34516e;border-radius:10px;background:#10243a;color:#edf5ff;padding:10px 13px;font:inherit;cursor:pointer}.btn:hover{border-color:#76bfff}.panel{position:fixed;z-index:450;top:82px;left:12px;bottom:12px;width:320px;display:flex;flex-direction:column;overflow:hidden}.ph{padding:15px;border-bottom:1px solid var(--line)}.ph b{font-size:15px}.ph small{display:block;color:var(--muted);margin-top:4px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.stat{background:#11263d;border:1px solid #29415b;border-radius:10px;padding:10px}.stat small{display:block;color:var(--muted);font-size:10px}.stat strong{font-size:21px}.tools{display:flex;gap:7px;padding:0 12px 12px}.tools .btn{flex:1}.listhead{padding:10px 13px;border-block:1px solid var(--line);font-size:11px;font-weight:800}.list{overflow:auto;padding:8px}.quake{display:grid;grid-template-columns:48px 1fr;gap:9px;padding:10px;margin-bottom:7px;border:1px solid #29415b;border-radius:11px;background:#10243a;cursor:pointer}.quake.active{border-color:#79bfff}.mag{display:grid;place-items:center;border-radius:9px;background:#18473d;color:#9af0c9;font-weight:900;font-size:16px}.mag.mid{background:#574422;color:#ffdb83}.mag.high{background:#5b2935;color:#ffabb3}.place{font-size:12px;font-weight:750}.meta{color:var(--muted);font-size:10px;margin-top:5px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}.legend{position:fixed;z-index:440;right:14px;bottom:14px;padding:11px 14px;font-size:11px;line-height:1.9;color:#d3e5f7}.sw{display:inline-block;width:20px;border-top:3px solid;margin-right:7px;vertical-align:middle}.p{border-color:#526eff}.s{border-color:#ff4545}.x{font-weight:1000;color:#fff;font-size:20px;text-shadow:0 0 5px #000}.note{color:#9db3ca;font-size:10px;padding:10px 13px;border-top:1px solid var(--line)}
+@media(max-width:700px){header{top:7px;left:7px;right:7px;gap:5px;flex-wrap:wrap}.brand{padding:7px 9px}.brand b{font-size:13px}.chip{font-size:10px;padding:8px}.panel{left:7px;top:105px;bottom:7px;width:min(300px,calc(100vw - 14px))}.legend{display:none}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Türkiye deprem haritası"></div>
+<header><div class="brand"><b>🇹🇷 SELİMQUAKE TÜRKİYE</b><small>YALNIZCA TÜRKİYE · CANLI DEPREM TAKİBİ</small></div><div class="chip" id="status">Veriler yükleniyor…</div><div class="spacer"></div><button class="btn" id="refresh">↻ Yenile</button></header>
+<aside class="panel"><div class="ph"><b>Türkiye Deprem Haritası</b><small>Türkiye'nin tamamı · Son 30 gün</small></div>
+<div class="stats"><div class="stat"><small>Listelenen deprem</small><strong id="count">—</strong></div><div class="stat"><small>En büyük</small><strong id="largest">—</strong></div></div>
+<div class="tools"><button class="btn" id="sound">🔇 Ses kapalı</button><button class="btn" id="clear">Dalgaları temizle</button></div>
+<div class="listhead">SON DEPREMLER <span id="updated" style="float:right;color:#9db3ca">—</span></div><div class="list" id="list"><div class="empty">Depremler yükleniyor…</div></div>
+<div class="note">P/S halkaları yaklaşık görsel simülasyondur; hasar tahmini veya resmî erken uyarı değildir. Resmî duyuruları AFAD ve yetkili kurumlardan takip edin.</div></aside>
+<div class="legend"><span class="sw p"></span><b>P dalgası · Lacivert</b><br><span class="sw s"></span><b>S dalgası · Kırmızı</b><br><span style="color:white;font-weight:900">✕</span> Deprem merkezi</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map',{zoomControl:false}).setView([39.0,35.0],6);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'© OpenStreetMap'}).addTo(map);
+const quakeLayer=L.layerGroup().addTo(map),waveLayer=L.layerGroup().addTo(map);
+const bounds=[[35.8,25.5],[42.2,44.9]];
+map.fitBounds(bounds);
+const polygon=[[36.0,26.0],[36.1,29.0],[36.7,32.0],[36.0,35.0],[36.7,36.5],[36.8,40.0],[37.5,42.0],[38.5,44.8],[40.0,44.3],[41.0,43.5],[41.7,42.5],[41.5,40.0],[41.7,37.0],[42.0,34.0],[41.8,30.0],[41.5,28.0],[41.0,26.0],[40.0,26.0],[39.0,26.0],[38.0,26.0],[37.0,26.0]];
+function inside(lat,lon){let c=false;for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){let a=polygon[i],b=polygon[j];if(((a[0]>lat)!==(b[0]>lat))&&(lon<(b[1]-a[1])*(lat-a[0])/(b[0]-a[0])+a[1]))c=!c;}return c;}
+function magColor(m){return m>=5?'#ff5f70':m>=4?'#ffbd59':'#55dda8'}
+function fmt(t){return new Intl.DateTimeFormat('tr-TR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(t))}
+let quakes=[],selected=null,soundOn=false,anim=null;
+function clearWaves(){waveLayer.clearLayers();if(anim)cancelAnimationFrame(anim);anim=null}
+function selectQuake(q){selected=q;clearWaves();map.setView([q.lat,q.lon],Math.max(map.getZoom(),7));const x=L.marker([q.lat,q.lon],{icon:L.divIcon({className:'',html:'<span class="x">✕</span>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(waveLayer);const p=L.circle([q.lat,q.lon],{radius:1,color:'#526eff',weight:3,fillColor:'#526eff',fillOpacity:.10}).addTo(waveLayer);const s=L.circle([q.lat,q.lon],{radius:1,color:'#ff4545',weight:3,fillColor:'#ff4545',fillOpacity:.08}).addTo(waveLayer);
+const elapsed=Math.max(0,(Date.now()-q.time)/1000);const start=performance.now()-elapsed*1000;
+function frame(now){const seconds=Math.max(0,(now-start)/1000);p.setRadius(Math.max(1,seconds*6000));s.setRadius(Math.max(1,seconds*3500));anim=requestAnimationFrame(frame)}anim=requestAnimationFrame(frame);
+document.querySelectorAll('.quake').forEach(e=>e.classList.toggle('active',e.dataset.id===q.id));
+document.getElementById('status').textContent='Seçili: M '+q.mag.toFixed(1)+' · X merkez üssü';
+}
+function render(){quakeLayer.clearLayers();const list=document.getElementById('list');list.innerHTML='';document.getElementById('count').textContent=quakes.length;document.getElementById('largest').textContent=quakes.length?'M '+Math.max(...quakes.map(q=>q.mag)).toFixed(1):'—';
+quakes.forEach(q=>{const color=magColor(q.mag);L.circleMarker([q.lat,q.lon],{radius:Math.max(5,Math.min(13,q.mag*1.7)),color,fillColor:color,fillOpacity:.8,weight:1}).addTo(quakeLayer).on('click',()=>selectQuake(q));
+const el=document.createElement('div');el.className='quake';el.dataset.id=q.id;el.innerHTML='<div class="mag '+(q.mag>=5?'high':q.mag>=4?'mid':'')+'">M '+q.mag.toFixed(1)+'</div><div><div class="place"></div><div class="meta">'+fmt(q.time)+' · '+q.depth.toFixed(0)+' km derinlik</div></div>';el.querySelector('.place').textContent=q.place;el.onclick=()=>selectQuake(q);list.appendChild(el)});
+if(!quakes.length)list.innerHTML='<div class="empty">Bu tarih aralığında Türkiye sınırları içinde deprem bulunamadı.</div>';
+}
+async function load(){document.getElementById('status').textContent='Deprem verileri alınıyor…';try{const url='https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime='+new Date(Date.now()-30*86400000).toISOString()+'&minlatitude=35.5&maxlatitude=42.5&minlongitude=25&maxlongitude=45&orderby=time';const res=await fetch(url);if(!res.ok)throw Error('Veri servisi yanıt vermedi');const data=await res.json();quakes=data.features.map(f=>({id:f.id,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],depth:f.geometry.coordinates[2],mag:f.properties.mag||0,time:f.properties.time,place:f.properties.place||'Konum bilgisi yok'})).filter(q=>inside(q.lat,q.lon)).sort((a,b)=>b.time-a.time);render();document.getElementById('updated').textContent=fmt(Date.now());document.getElementById('status').textContent='Canlı veri · '+quakes.length+' deprem';}catch(e){document.getElementById('status').textContent='Veri alınamadı · Yeniden deneyin';document.getElementById('list').innerHTML='<div class="empty">Deprem verisi şu anda alınamadı. İnternet bağlantısını kontrol edip Yenile’ye bas.</div>';}}
+document.getElementById('refresh').onclick=load;document.getElementById('clear').onclick=clearWaves;document.getElementById('sound').onclick=()=>{soundOn=!soundOn;document.getElementById('sound').textContent=soundOn?'🔊 Ses açık':'🔇 Ses kapalı'};
+load();setInterval(load,60000);
+</script></body></html>
