@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SELİMQUAKE TÜRKİYE",
+  "short_name": "SELİMQUAKE",
+  "description": "Türkiye genelindeki depremleri haritada takip et.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111e",
+  "theme_color": "#07111e",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
