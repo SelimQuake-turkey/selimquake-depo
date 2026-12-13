@@ -17,6 +17,7 @@ GitHub Pages henüz bu klasör için yapılandırılmadı. İlk prototipi görme
 - **P dalgası:** lacivert, yaklaşık 6 km/s hızla büyüyen halka.
 - **S dalgası:** kırmızı, yaklaşık 3.5 km/s hızla büyüyen halka.
 - Deprem seçilince dalga halkaları, depremin oluşma zamanından itibaren geçen süreye göre konumlanır.
+- Ses düğmesi açılırsa, ilk veri yüklemesinden sonraki yenilemelerde yeni USGS kayıtları bulunduğunda kısa bir ses çalar.
 
 ## Önemli sınırlamalar
 - USGS verisi tek veri kaynağıdır; AFAD/Kandilli verilerinin tamamını veya her küçük depremi kapsadığı garanti edilmez.
@@ -25,4 +26,4 @@ GitHub Pages henüz bu klasör için yapılandırılmadı. İlk prototipi görme
 - Resmî uyarılarda AFAD ve yetkili kurumların duyuruları esas alınmalıdır.
 
 ## Sonraki geliştirme adımları
-Resmî Türkiye sınır geometrisi, AFAD/Kandilli veri seçenekleri, ayarlar ve sesli bildirimler, ardından Windows/Android paketleri.
+Resmî Türkiye sınır geometrisi, AFAD/Kandilli veri seçenekleri, resmî sınır geometrisi, AFAD/Kandilli veri seçenekleri, daha kapsamlı ayarlar ve bildirimler, ardından Windows/Android paketleri.
