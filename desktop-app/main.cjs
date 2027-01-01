@@ -25,7 +25,7 @@ function createWindow() {
     return { action: 'deny' };
   });
 
-  window.loadFile(path.join(__dirname, '..', 'turkey-edition', 'index.html'));
+  window.loadFile(path.join(__dirname, 'app', 'index.html'));
 }
 
 app.whenReady().then(() => {
