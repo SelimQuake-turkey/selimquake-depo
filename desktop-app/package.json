@@ -7,8 +7,9 @@
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
-    "start": "electron .",
-    "dist:win": "electron-builder --win nsis"
+    "prepare:app": "node prepare-app.cjs",
+    "start": "npm run prepare:app && electron .",
+    "dist:win": "npm run prepare:app && electron-builder --win nsis"
   },
   "devDependencies": {
     "electron": "^35.0.0",
@@ -22,7 +23,7 @@
     },
     "files": [
       "main.cjs",
-      "../turkey-edition/**/*"
+      "app/**/*"
     ],
     "asar": true,
     "win": {
